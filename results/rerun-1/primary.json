@@ -1,0 +1,156 @@
+{
+ "cohort": "spider train (evaluation)",
+ "input_sha256": "cb4b681558f6f8f428e516fb94c5a1cb19c5a0a0c153c0618c8cc4a28115d4cb",
+ "queries": 7000,
+ "parse_failures": 0,
+ "failures": [],
+ "raw": {
+  "queries": 7000,
+  "distinct_templates": 1009,
+  "coverage": {
+   "10": {
+    "templates": 4,
+    "share_pct": 0.4
+   },
+   "30": {
+    "templates": 18,
+    "share_pct": 1.78
+   },
+   "50": {
+    "templates": 55,
+    "share_pct": 5.45
+   },
+   "70": {
+    "templates": 160,
+    "share_pct": 15.86
+   },
+   "90": {
+    "templates": 598,
+    "share_pct": 59.27
+   },
+   "100": {
+    "templates": 1009,
+    "share_pct": 100.0
+   }
+  },
+  "groups": {
+   "high_100plus": 9,
+   "middle_10_99": 120,
+   "tail_2_9": 757,
+   "once": 123
+  },
+  "top5": [
+   [
+    "SELECT COUNT(*) FROM variable",
+    241
+   ],
+   [
+    "SELECT variable FROM variable WHERE variable = string",
+    197
+   ],
+   [
+    "SELECT variable FROM variable GROUP BY variable ORDER BY COUNT(*) DESC LIMIT num",
+    171
+   ],
+   [
+    "SELECT COUNT(DISTINCT variable) FROM variable",
+    164
+   ],
+   [
+    "SELECT variable, COUNT(*) FROM variable GROUP BY variable",
+    161
+   ]
+  ]
+ },
+ "dedup": {
+  "queries": 3977,
+  "distinct_templates": 1009,
+  "coverage": {
+   "10": {
+    "templates": 4,
+    "share_pct": 0.4
+   },
+   "30": {
+    "templates": 18,
+    "share_pct": 1.78
+   },
+   "50": {
+    "templates": 53,
+    "share_pct": 5.25
+   },
+   "70": {
+    "templates": 157,
+    "share_pct": 15.56
+   },
+   "90": {
+    "templates": 612,
+    "share_pct": 60.65
+   },
+   "100": {
+    "templates": 1009,
+    "share_pct": 100.0
+   }
+  },
+  "groups": {
+   "high_100plus": 2,
+   "middle_10_99": 78,
+   "tail_2_9": 296,
+   "once": 633
+  },
+  "top5": [
+   [
+    "SELECT COUNT(*) FROM variable",
+    137
+   ],
+   [
+    "SELECT variable FROM variable WHERE variable = string",
+    106
+   ],
+   [
+    "SELECT variable FROM variable GROUP BY variable ORDER BY COUNT(*) DESC LIMIT num",
+    99
+   ],
+   [
+    "SELECT variable, COUNT(*) FROM variable GROUP BY variable",
+    96
+   ],
+   [
+    "SELECT COUNT(DISTINCT variable) FROM variable",
+    91
+   ]
+  ]
+ },
+ "primary": {
+  "point_pp": -0.3,
+  "ci95": [
+   -0.68,
+   0.13
+  ],
+  "half_width_pp": 0.405,
+  "clusters": 3977,
+  "n_boot": 2000,
+  "seed": 13
+ },
+ "mechanism": {
+  "head_templates": 101,
+  "head_mean_questions": 1.7477,
+  "rest_mean_questions": 1.7807,
+  "head_clusters": 2481,
+  "rest_clusters": 1496
+ },
+ "secondary_canonical": {
+  "raw_distinct": 1009,
+  "canonical_distinct": 995,
+  "point_pct": 1.388,
+  "ci95": [
+   0.888,
+   1.467
+  ],
+  "n_boot": 2000,
+  "seed": 13
+ },
+ "secondary_canonical_dedup_share70": {
+  "templates": 154,
+  "share_pct": 15.48
+ }
+}

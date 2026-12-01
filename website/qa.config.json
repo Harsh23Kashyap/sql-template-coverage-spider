@@ -1,0 +1,21 @@
+{
+  "base": "/",
+  "readySelector": "#app[data-ready]",
+  "retrySelector": "#retry",
+  "errorSelector": "#error",
+  "storageKeys": ["study013-drawer"],
+  "steps": [
+    {"name": "select the rank 4 template", "actions": [{"click": "label[for=case-t4]"}], "expect": [{"text": ["#sel-heading", "COUNT\\(DISTINCT variable\\)"]}, {"text": ["#sel-card", "164"]}, {"text": ["#sel-card", "91"]}]},
+    {"name": "compare with rank 5, the order swaps", "actions": [{"select": ["#compare", "t5"]}], "expect": [{"text": ["#relation", "order swaps"]}]},
+    {"name": "compare with rank 1, the order holds", "actions": [{"select": ["#compare", "t1"]}], "expect": [{"text": ["#relation", "order is the same"]}]},
+    {"name": "keyboard selects a template", "actions": [{"focus": "#case-t4"}, {"press": "ArrowDown"}], "expect": [{"text": ["#sel-heading", "GROUP BY variable$"]}]},
+    {"name": "play the levels", "actions": [{"click": "#play"}, {"wait": 300}], "expect": [{"text": ["#playstate", "Playing"]}]},
+    {"name": "pause the levels", "actions": [{"click": "#pause"}], "expect": [{"text": ["#playstate", "Paused"]}]},
+    {"name": "open the paper", "actions": [{"click": "#d-paper summary"}], "expect": [{"visible": "#d-paper p"}, {"text": ["#d-paper", "Appendix D"]}]},
+    {"name": "open the evidence list", "actions": [{"click": "#d-evidence summary"}], "expect": [{"count": [".claims-table li", 14]}]}
+  ],
+  "motion": {"reducedExpect": [{"hidden": "#play"}, {"text": ["#playstate", "all six levels"]}], "play": "#play", "pausedExpect": [{"text": ["#playstate", "Paused"]}]},
+  "export": {"before": [{"click": "label[for=case-t4]"}, {"select": ["#compare", "t5"]}], "trigger": "#export", "checker": "python3 website/tools/check_export.py {file}"},
+  "colorSchemes": ["dark"],
+  "minTabStops": 8
+}

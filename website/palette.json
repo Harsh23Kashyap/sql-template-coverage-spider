@@ -1,0 +1,19 @@
+{"pairs": [
+ {"name": "light ink on page", "fg": "#1d1f24", "bg": "#f6f3ec", "kind": "text"},
+ {"name": "light ink on card", "fg": "#1d1f24", "bg": "#fffdf8", "kind": "text"},
+ {"name": "light muted on page", "fg": "#545862", "bg": "#f6f3ec", "kind": "text"},
+ {"name": "light muted on card", "fg": "#545862", "bg": "#fffdf8", "kind": "text"},
+ {"name": "light accent text on card", "fg": "#b3330f", "bg": "#fffdf8", "kind": "text"},
+ {"name": "light accent text on page", "fg": "#b3330f", "bg": "#f6f3ec", "kind": "text"},
+ {"name": "light accent series on card", "fg": "#f04a1d", "bg": "#fffdf8", "kind": "ui"},
+ {"name": "light question series on card", "fg": "#4b5a73", "bg": "#fffdf8", "kind": "ui"},
+ {"name": "light button text", "fg": "#ffffff", "bg": "#b3330f", "kind": "text"},
+ {"name": "dark ink on page", "fg": "#ece8df", "bg": "#16181d", "kind": "text"},
+ {"name": "dark ink on card", "fg": "#ece8df", "bg": "#1f2228", "kind": "text"},
+ {"name": "dark muted on page", "fg": "#a9adb6", "bg": "#16181d", "kind": "text"},
+ {"name": "dark muted on card", "fg": "#a9adb6", "bg": "#1f2228", "kind": "text"},
+ {"name": "dark accent on card", "fg": "#f26a42", "bg": "#1f2228", "kind": "text"},
+ {"name": "dark accent on page", "fg": "#f26a42", "bg": "#16181d", "kind": "text"},
+ {"name": "dark question series on card", "fg": "#9fb0cc", "bg": "#1f2228", "kind": "ui"},
+ {"name": "dark button text", "fg": "#16181d", "bg": "#f26a42", "kind": "text"}
+]}

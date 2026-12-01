@@ -1,0 +1,200 @@
+{
+ "validator": "validate/validate_primary.py",
+ "inputs": {
+  "results/primary/primary.json": "75e3188a6bca96ad4d660dcdbe6d6b676e911df6192e9d752fa692434d84699e",
+  "../../cache/study-013/train.parquet": "cb4b681558f6f8f428e516fb94c5a1cb19c5a0a0c153c0618c8cc4a28115d4cb"
+ },
+ "passed": true,
+ "checks": [
+  {
+   "name": "train parquet sha256 matches FEASIBILITY.md",
+   "ok": true,
+   "detail": "cb4b681558f6f8f428e516fb94c5a1cb19c5a0a0c153c0618c8cc4a28115d4cb"
+  },
+  {
+   "name": "reported input_sha256 is the train split",
+   "ok": true,
+   "detail": "cb4b681558f6f8f428e516fb94c5a1cb19c5a0a0c153c0618c8cc4a28115d4cb"
+  },
+  {
+   "name": "development slice is a different file",
+   "ok": true,
+   "detail": "c3e2a46303899a2d4afe3f6a3a62e59f8d589f241b3cbfb52356479b1f054888"
+  },
+  {
+   "name": "sealed files match results/freeze.json",
+   "ok": true,
+   "detail": "7 of 7 match"
+  },
+  {
+   "name": "cohort is 7,000 train rows",
+   "ok": true,
+   "detail": "7000 rows, reported 7000"
+  },
+  {
+   "name": "no train SQL cluster shares a database and SQL with the development slice",
+   "ok": true,
+   "detail": "0 of 7000 train rows"
+  },
+  {
+   "name": "parse failures",
+   "ok": true,
+   "detail": "recomputed 0, reported 0"
+  },
+  {
+   "name": "raw.queries",
+   "ok": true,
+   "detail": "7000"
+  },
+  {
+   "name": "raw.distinct_templates",
+   "ok": true,
+   "detail": "1009"
+  },
+  {
+   "name": "raw.groups",
+   "ok": true,
+   "detail": "{'high_100plus': 9, 'middle_10_99': 120, 'tail_2_9': 757, 'once': 123}"
+  },
+  {
+   "name": "raw.top5",
+   "ok": true,
+   "detail": "[['SELECT COUNT(*) FROM variable', 241], ['SELECT variable FROM variable WHERE variable = string', 197], ['SELECT variable FROM variable GROUP BY variable ORDER BY COUNT(*) DESC LIMIT num', 171], ['SELECT COUNT(DISTINCT variable) FROM variable', 164], ['SELECT variable, COUNT(*) FROM variable GROUP BY variable', 161]]"
+  },
+  {
+   "name": "raw.coverage",
+   "ok": true,
+   "detail": "{'10': {'templates': 4, 'share_pct': 0.4}, '30': {'templates': 18, 'share_pct': 1.78}, '50': {'templates': 55, 'share_pct': 5.45}, '70': {'templates': 160, 'share_pct': 15.86}, '90': {'templates': 598, 'share_pct': 59.27}, '100': {'templates': 1009, 'share_pct': 100.0}}"
+  },
+  {
+   "name": "raw.groups sum to distinct templates",
+   "ok": true,
+   "detail": "1009"
+  },
+  {
+   "name": "dedup.queries",
+   "ok": true,
+   "detail": "3977"
+  },
+  {
+   "name": "dedup.distinct_templates",
+   "ok": true,
+   "detail": "1009"
+  },
+  {
+   "name": "dedup.groups",
+   "ok": true,
+   "detail": "{'high_100plus': 2, 'middle_10_99': 78, 'tail_2_9': 296, 'once': 633}"
+  },
+  {
+   "name": "dedup.top5",
+   "ok": true,
+   "detail": "[['SELECT COUNT(*) FROM variable', 137], ['SELECT variable FROM variable WHERE variable = string', 106], ['SELECT variable FROM variable GROUP BY variable ORDER BY COUNT(*) DESC LIMIT num', 99], ['SELECT variable, COUNT(*) FROM variable GROUP BY variable', 96], ['SELECT COUNT(DISTINCT variable) FROM variable', 91]]"
+  },
+  {
+   "name": "dedup.coverage",
+   "ok": true,
+   "detail": "{'10': {'templates': 4, 'share_pct': 0.4}, '30': {'templates': 18, 'share_pct': 1.78}, '50': {'templates': 53, 'share_pct': 5.25}, '70': {'templates': 157, 'share_pct': 15.56}, '90': {'templates': 612, 'share_pct': 60.65}, '100': {'templates': 1009, 'share_pct': 100.0}}"
+  },
+  {
+   "name": "dedup.groups sum to distinct templates",
+   "ok": true,
+   "detail": "1009"
+  },
+  {
+   "name": "primary.point_pp",
+   "ok": true,
+   "detail": "-0.3"
+  },
+  {
+   "name": "identity: point = dedup share70 minus raw share70",
+   "ok": true,
+   "detail": "-0.3"
+  },
+  {
+   "name": "primary.clusters",
+   "ok": true,
+   "detail": "3977"
+  },
+  {
+   "name": "identity: dedup queries = clusters",
+   "ok": true,
+   "detail": "3977"
+  },
+  {
+   "name": "identity: half_width = (hi - lo) / 2",
+   "ok": true,
+   "detail": "0.405"
+  },
+  {
+   "name": "primary.ci95 within 0.01",
+   "ok": true,
+   "detail": "reported [-0.68, 0.13], recomputed [-0.68, 0.13]"
+  },
+  {
+   "name": "mechanism",
+   "ok": true,
+   "detail": "{'head_templates': 101, 'head_mean_questions': 1.7477, 'rest_mean_questions': 1.7807, 'head_clusters': 2481, 'rest_clusters': 1496}"
+  },
+  {
+   "name": "secondary canonical_distinct",
+   "ok": true,
+   "detail": "995"
+  },
+  {
+   "name": "secondary raw_distinct",
+   "ok": true,
+   "detail": "1009"
+  },
+  {
+   "name": "secondary canonical dedup share70",
+   "ok": true,
+   "detail": "{'templates': 154, 'share_pct': 15.48}"
+  },
+  {
+   "name": "secondary canonical point_pct",
+   "ok": true,
+   "detail": "1.388"
+  }
+ ],
+ "corruption_tests": [
+  {
+   "name": "reorder: swap ranks 1 and 2 of raw top5",
+   "rejected": true
+  },
+  {
+   "name": "score change: dedup 70% share plus 0.1",
+   "rejected": true
+  },
+  {
+   "name": "label flip: dedup once and tail_2_9 swapped",
+   "rejected": true
+  },
+  {
+   "name": "label flip: raw and dedup arms swapped",
+   "rejected": true
+  },
+  {
+   "name": "score change: CI lower bound minus 0.05",
+   "rejected": true
+  },
+  {
+   "name": "membership change: first train row removed from the cohort",
+   "rejected": true
+  },
+  {
+   "name": "membership change: row 16 (in a multi-question cluster) moved to another database",
+   "rejected": true
+  }
+ ],
+ "recomputed": {
+  "primary_endpoint": -0.3,
+  "ci95": [
+   -0.68,
+   0.13
+  ],
+  "clusters": 3977,
+  "raw_distinct_templates": 1009,
+  "canonical_distinct_templates": 995
+ }
+}

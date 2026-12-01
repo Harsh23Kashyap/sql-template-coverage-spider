@@ -1,0 +1,67 @@
+{
+ "paper": {
+  "title": "Are LLMs Overkill for Databases?: A Study on the Finiteness of SQL",
+  "version": "arXiv 2603.25568v1",
+  "url": "https://arxiv.org/abs/2603.25568v1",
+  "pdf_sha256": "949e8141936c7030fb560bb114c9a0289b625e06aceeb00b508a6513ca80311f"
+ },
+ "depth": "express",
+ "sections_read": [
+  "Abstract",
+  "1 Introduction",
+  "2 Related Work",
+  "3 Methodology (3.1 collection, 3.2 template extraction, 3.3 proxies)",
+  "4 Results",
+  "5 Conclusion",
+  "Limitations",
+  "Appendix A NLQ examples",
+  "Appendix B template examples",
+  "Appendix C hard template rules",
+  "Appendix D soft template rules",
+  "Appendix E frequency curves",
+  "Appendix F Spearman table",
+  "Appendix G proxy plots",
+  "Appendix H proxy by frequency group",
+  "Appendix I frequency distribution"
+ ],
+ "pages_total": 9,
+ "pages_read": 8,
+ "pages_skimmed": 1,
+ "figures_total": 5,
+ "figures_inspected": [
+  "Figure 1 (figure1_v3.png, viewed as image)",
+  "Figure 3a hard log-log (hard_log.png, viewed as image)",
+  "Figure 3b soft log-log (soft_log.png, viewed as image)",
+  "Figure 4b soft frequency curve (soft_fre.png, viewed as image)",
+  "Tables 1, 3, 4, 5, 6, 7 read from LaTeX source"
+ ],
+ "code": {
+  "repo": "none released",
+  "commit": "",
+  "license": "",
+  "files_read": [
+   {
+    "path": "private/paper/src/latex/acl_latex.tex (arXiv source, used in place of code)",
+    "lines": 1292
+   }
+  ]
+ },
+ "excluded": [
+  {
+   "path": "PDF page 5 reference list",
+   "reason": "skimmed; bibliography only, no claims taken from it"
+  },
+  {
+   "path": "Figure 2, Figure 4a, Figure 5 images",
+   "reason": "proxy and hard-template plots outside the reproduced soft-template coverage result; captions and text read, images not opened"
+  }
+ ],
+ "open_questions": [
+  "A commented-out line in the LaTeX source (line 426) reads that Claude-Sonnet-4.6 was used to extract hard and soft templates; the compiled text says only that rules were applied. Whether extraction was rule-based code or LLM-applied rules is not stated in the PDF.",
+  "Introduction says the top 13% of templates cover 90% of queries; Table 4 gives 13.19% for 70% and 55.92% for 90%.",
+  "Text names SELECT variable FROM variable WHERE variable = string as the most frequent soft template, but Figure 1 labels SELECT COUNT(*) FROM variable at the head of the curve.",
+  "Spearman table reports p below 0.05 for 5 of 6 proxies, while the text reads it as absence of a monotonic relationship; the correlation unit (per query or per table-count bin) is not stated.",
+  "How the fitted line was obtained (least squares on log rank vs log count, which log base) is not stated; the intercepts 7.1968 and 6.1106 match natural log against the plotted rank-1 values of about 1300 and 450.",
+  "Spider 1.0 count of 11,245 exceeds the 8,034 train plus validation queries in the public HF copy; the paper does not say which extra splits it used."
+ ]
+}

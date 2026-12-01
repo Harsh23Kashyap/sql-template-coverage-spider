@@ -1,0 +1,155 @@
+{
+ "slice": "spider validation (development)",
+ "input_sha256": "c3e2a46303899a2d4afe3f6a3a62e59f8d589f241b3cbfb52356479b1f054888",
+ "parse_failures": 0,
+ "failures": [],
+ "raw": {
+  "queries": 1034,
+  "distinct_templates": 271,
+  "coverage": {
+   "10": {
+    "templates": 3,
+    "share_pct": 1.11
+   },
+   "30": {
+    "templates": 13,
+    "share_pct": 4.8
+   },
+   "50": {
+    "templates": 37,
+    "share_pct": 13.65
+   },
+   "70": {
+    "templates": 100,
+    "share_pct": 36.9
+   },
+   "90": {
+    "templates": 204,
+    "share_pct": 75.28
+   },
+   "100": {
+    "templates": 271,
+    "share_pct": 100.0
+   }
+  },
+  "groups": {
+   "high_100plus": 0,
+   "middle_10_99": 20,
+   "tail_2_9": 219,
+   "once": 32
+  },
+  "top5": [
+   [
+    "SELECT COUNT(*) FROM variable",
+    40
+   ],
+   [
+    "SELECT variable FROM variable WHERE variable = string",
+    40
+   ],
+   [
+    "SELECT variable FROM variable AS variable JOIN variable AS variable ON variable = variable WHERE variable = string",
+    35
+   ],
+   [
+    "SELECT variable FROM variable AS variable JOIN variable AS variable ON variable = variable GROUP BY variable ORDER BY COUNT(*) DESC LIMIT num",
+    31
+   ],
+   [
+    "SELECT COUNT(DISTINCT variable) FROM variable",
+    27
+   ]
+  ]
+ },
+ "power_check": {
+  "canonical_both": {
+   "distinct": 270,
+   "point_pct": 0.369,
+   "ci95": [
+    0.0,
+    0.441
+   ],
+   "n_boot": 2000,
+   "seed": 13
+  },
+  "alias_only_distinct": 270,
+  "sort_only_distinct": 271
+ },
+ "dedup_power_check": {
+  "point_pp": 2.21,
+  "ci95": [
+   0.5,
+   2.59
+  ],
+  "half_width_pp": 1.045,
+  "clusters": 551,
+  "n_boot": 2000,
+  "seed": 13,
+  "mechanism": {
+   "head_templates": 27,
+   "head_mean_questions": 1.9362,
+   "rest_mean_questions": 1.8323,
+   "head_clusters": 235,
+   "rest_clusters": 316
+  }
+ },
+ "dedup": {
+  "queries": 551,
+  "distinct_templates": 271,
+  "coverage": {
+   "10": {
+    "templates": 3,
+    "share_pct": 1.11
+   },
+   "30": {
+    "templates": 14,
+    "share_pct": 5.17
+   },
+   "50": {
+    "templates": 40,
+    "share_pct": 14.76
+   },
+   "70": {
+    "templates": 106,
+    "share_pct": 39.11
+   },
+   "90": {
+    "templates": 216,
+    "share_pct": 79.7
+   },
+   "100": {
+    "templates": 271,
+    "share_pct": 100.0
+   }
+  },
+  "groups": {
+   "high_100plus": 0,
+   "middle_10_99": 9,
+   "tail_2_9": 68,
+   "once": 194
+  },
+  "top5": [
+   [
+    "SELECT COUNT(*) FROM variable",
+    21
+   ],
+   [
+    "SELECT variable FROM variable WHERE variable = string",
+    20
+   ],
+   [
+    "SELECT variable FROM variable AS variable JOIN variable AS variable ON variable = variable WHERE variable = string",
+    18
+   ],
+   [
+    "SELECT variable FROM variable AS variable JOIN variable AS variable ON variable = variable GROUP BY variable ORDER BY COUNT(*) DESC LIMIT num",
+    16
+   ],
+   [
+    "SELECT COUNT(DISTINCT variable) FROM variable",
+    14
+   ]
+  ]
+ },
+ "seconds": 5.84
+}
