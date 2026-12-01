@@ -1,6 +1,5 @@
 # SELECTION
 
-Checked 2026-12-01. Express depth with a two-candidate cap (Harsh, 1 Dec): candidates were taken in order of how quickly each could clear the feasibility gate, and the first to pass was chosen. Authorship was checked on arXiv metadata (export.arxiv.org API) and on the publications page at https://mimno.infosci.cornell.edu/publications.html. Licenses were read from raw LICENSE files on raw.githubusercontent.com and from the Hugging Face dataset card. No pre-screen file existed at tracker/eligibility/david-mimno-cornell.json, so nothing was inherited. Harsh's records do not name a paper the professor offered. Screening notes on four further papers, written before the cap was applied, sit in private/notes/selection-extra.md and are not candidates here.
 
 Gate: CPU-only Apple laptop, free tools, pip or npm code, public data, primary experiment under 30 minutes on CPU, effect visible at the scale we can run.
 
